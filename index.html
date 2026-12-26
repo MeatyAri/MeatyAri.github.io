@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arian Rahmatpour</title>
+<meta name="description" content="CV of Arian Rahmatpour, undergraduate NLP researcher at the University of Guilan working on opinion role labeling with fine-tuned LLMs.">
+<meta property="og:title" content="Arian Rahmatpour">
+<meta property="og:description" content="Undergraduate NLP researcher working on opinion role labeling with fine-tuned LLMs.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://meatyari.github.io/">
+<link rel="canonical" href="https://meatyari.github.io/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="arcs.js" defer></script>
+<noscript><style>.picker{display:none}.both{padding:44px 0}.chunk{vertical-align:top}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+
+<header class="top wrap">
+  <p>Computer Engineering, University of Guilan</p>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap" aria-label="Introduction">
+  <div class="tree" id="hero-tree">
+    <h1 class="sent"><span class="chunk">Arian Rahmatpour<small class="role" aria-hidden="true">holder</small></span> <span class="chunk pred"><mark>cares</mark><small class="role" aria-hidden="true">expression</small></span> <span class="chunk">who thinks what about whom<small class="role" aria-hidden="true">target</small></span></h1>
+  </div>
+  <div class="hero-foot">
+    <p class="lead">That sentence is an opinion. It has a holder, an expression and a target. Finding those three pieces in text is <strong>opinion role labeling</strong>, and I work on it with fine-tuned LLMs in Dr. Seyed Abolghasem Mirroshandel’s NLP group.</p>
+    <div class="actions">
+      <a class="button" href="#research">Read my CV</a>
+      <a href="mailto:meatyari@gmail.com">meatyari@gmail.com</a>
+      <a href="cv.pdf">PDF copy</a>
+    </div>
+  </div>
+</section>
+
+<section class="field blue" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="demo-head">
+      <h2 id="demo-h">Opinion roles and semantic roles often land on the same words</h2>
+      <p>Labeled opinion data is scarce. Semantic role data isn’t. So I train models on both together.</p>
+    </div>
+    <div class="picker" role="group" aria-label="Example sentence">
+      <button type="button" data-ex="0" aria-pressed="true">One opinion</button>
+      <button type="button" data-ex="1" aria-pressed="false">Two opinions</button>
+      <button type="button" data-ex="2" aria-pressed="false">Missing holder</button>
+    </div>
+    <div class="tree both" id="demo-tree">
+      <p class="key key-op" aria-hidden="true">Opinion roles</p>
+      <p class="sent" id="demo-sent"><span class="chunk">The committee<small class="role" aria-hidden="true">holder, A0</small></span> <span class="chunk pred"><mark>praised</mark></span> <span class="chunk">the quieter proposal<small class="role" aria-hidden="true">target, A1</small></span></p>
+      <p class="key key-srl" aria-hidden="true">Semantic roles</p>
+    </div>
+    <div class="demo-foot">
+      <p id="demo-note" aria-live="polite">The holder is also the one doing the praising (A0), and the target is the thing praised (A1). That overlap is why semantic role data can help a model learn opinion roles.</p>
+      <p class="small">I wrote and labeled these examples by hand. They aren’t model output.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="research" aria-labelledby="research-h">
+  <h2 id="research-h">Research</h2>
+  <article class="big">
+    <div class="tree lineage" id="line-tree"><h3>I <mark>extend</mark> SRL4ORL from <span class="chunk">BiLSTMs</span> to <span class="chunk">modern LLMs</span></h3></div>
+    <p class="meta"><b>Undergraduate Researcher</b><br>University of Guilan, NLP group of Dr. S. A. Mirroshandel<br>2026 to present</p>
+    <ul>
+      <li>I start from <a href="https://aclanthology.org/N18-1054/">SRL4ORL</a> (Marasović &amp; Frank, NAACL 2018). I fine-tuned <span class="nb">Flan-T5</span>, <span class="nb">Gemma2-2B</span> and Gemma3 jointly on opinion-role spans (DSE, AGENT, TARGET) and semantic role labeling data, using LoRA across several checkpoints.</li>
+      <li>I built an evaluation setup that scores each model on exact-match accuracy per role type, so we could compare checkpoints instead of guessing.</li>
+      <li>I work with another student in the group, and presented the results to the group.</li>
+    </ul>
+  </article>
+  <article class="big">
+    <h3>I <mark>adapted</mark> SelfCheckGPT to catch hallucinating vision-language models</h3>
+    <p class="meta"><b>Independent project</b><br>2025</p>
+    <ul>
+      <li><a href="https://aclanthology.org/2023.emnlp-main.557/">SelfCheckGPT</a> (Manakul et al.) catches hallucinations without ground-truth labels. I moved its BERTScore, MQAG, <span class="nb">N-gram</span> and NLI checks over to models that describe images.</li>
+      <li>I ran Qwen2.5-VL on the <a href="https://arxiv.org/abs/2311.07397">AMBER</a> benchmark, generated detailed image descriptions, and scored how consistent and how hallucination-prone they were.</li>
+      <li>I tested the 3B and 7B variants on a cloud-hosted RTX 3090 with 24GB of VRAM, tuning image-token limits to fit in memory.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="field lime" id="interests" aria-labelledby="interests-h">
+  <div class="wrap">
+    <h2 id="interests-h">What I want to study next</h2>
+    <p class="wants-lead">I’m interested in NLP, vision-language modeling and agentic AI. Three things in particular:</p>
+    <ul class="wants">
+      <li>In agentic AI, what makes a good harness for an agent doing one specific task well</li>
+      <li>A diffusion model as a fast reasoning layer in front of an LLM, thinking in latent space before any tokens are generated, to speed up inference</li>
+      <li>Fine-tuning LLMs for structured generation, such as an SVG from an image and a text description</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap block" id="work" aria-labelledby="work-h">
+  <h2 id="work-h">Work</h2>
+  <article class="big">
+    <h3>I <mark>lead</mark> the team building a retailer’s shopping and support agent</h3>
+    <p class="meta"><b>AI Lead, Generative AI Team</b><br>Duo Analytics<br>2026 to present, lead since November 2026</p>
+    <ul>
+      <li>The agent runs on the OpenAI Agents SDK behind a FastAPI streaming endpoint. It has retrieval-augmented generation over the retailer’s knowledge base (Qdrant), web search, and tools over its catalogue and customer accounts.</li>
+      <li>I led the backend’s migration from a Chainlit prototype to the Agents SDK. I also built account tools that act for the signed-in customer through OAuth delegation, with every write described and confirmed first.</li>
+      <li>I built an ablation harness that compares tool-interface designs (plain prompt, <span class="nb">on-demand</span> skills, sandboxed code execution) on graded scenarios with modelled latency, and built the code-execution mode itself.</li>
+      <li>The backend is deployed. The customer-facing interface has not launched yet.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="wrap block" id="projects" aria-labelledby="projects-h">
+  <h2 id="projects-h">Projects</h2>
+  <div class="rows">
+  <article>
+    <h3>I <mark>run</mark> a 27B model with 192K tokens of context on one 12GB card</h3>
+    <div>
+      <p><span class="nb">Qwen3.8-27B</span> (IQ3_XXS) on an RTX 3060, using an experimental llama.cpp fork that streams KV-cache blocks from host RAM (q8_0 K, q4_0 V cache). It decodes at about 18 to 21 tokens per second. I configured and benchmarked the fork; I didn’t write it.</p>
+      <p>I found the stable limits by testing: 262K crashes, and unified memory cuts decode from 20.6 to 1.2 tokens per second. I also measured prefill and decode speed as active context grows.</p>
+      <p>I run and compare MTP speculative decoding, MoE models (<span class="nb">Qwen3.6-35B-A3B</span>, <span class="nb">Gemma-4-26B-A4B</span>) and an expert-pruned (REAP) vision-language model locally too.</p>
+      <p class="tag">Personal, ongoing</p>
+    </div>
+  </article>
+  <article>
+    <h3>I <mark>maintain</mark> SlideFlare, slide decks written in Markdown</h3>
+    <div>
+      <p>A desktop app built with Tauri and Rust, with custom HTML and Tailwind CSS for when a slide needs more control. It ships with an agent skill, so an AI coding agent can write the slides for you.</p>
+      <p class="tag">Open source, actively maintained. <a href="https://github.com/MeatyAri/slideflare">See it on GitHub</a></p>
+    </div>
+  </article>
+  <article>
+    <h3>I <mark>built</mark> a chess engine that sees the board</h3>
+    <div>
+      <p>It recognizes a chessboard in real time and hands the position to Stockfish. I built the whole pipeline myself, from data collection to deployment, and it’s noticeably more accurate than the tools I compared it against.</p>
+    </div>
+  </article>
+  <article>
+    <h3>I’m <mark>building</mark> an agent that helps shoppers find the right product</h3>
+    <div>
+      <p>It sits on a custom search server that wraps Qdrant for semantic search across a large product catalog, with a Django REST API for product data and auth, and a SvelteKit frontend. The agent core has been through a couple of rewrites on the way to a cleaner setup.</p>
+      <p class="tag">Side project, pre-launch</p>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section class="field pale" id="education" aria-labelledby="education-h">
+  <div class="wrap">
+    <h2 id="education-h">Education</h2>
+    <article class="big">
+      <h3>I <mark>rank</mark> 4th in my class of 78 in Computer Engineering</h3>
+      <p class="meta"><b>Bachelor’s degree</b><br>University of Guilan, Iran<br>Expected 2027</p>
+      <ul>
+        <li>GPA 18.6 out of 20, about 3.7 out of 4.0, over six semesters.</li>
+        <li>Undergraduate research in Dr. Mirroshandel’s NLP group since 2026.</li>
+        <li>Before that, a high school diploma in Mathematics from SAMPAD High School, Iran (2023, GPA 3.84).</li>
+      </ul>
+    </article>
+    <h2 id="tools">Tools I use</h2>
+    <dl>
+      <div><dt>Machine learning and NLP</dt><dd>PyTorch, Hugging Face Transformers, PEFT/LoRA, bitsandbytes, flash-attention, LLM fine-tuning, structured prediction, llama.cpp (quantized GGUF inference)</dd></div>
+      <div><dt>Computer vision</dt><dd>OpenCV, YOLO, vision-language models (Qwen2.5-VL)</dd></div>
+      <div><dt>Systems and languages</dt><dd>Python (expert), Rust, JavaScript, TypeScript, Tauri, SvelteKit</dd></div>
+      <div><dt>Agents and backend</dt><dd>MCP (Model Context Protocol), OpenAI Agents SDK, Pydantic-AI, FastAPI, Django REST Framework, Celery</dd></div>
+      <div><dt>Infrastructure</dt><dd>PostgreSQL, Qdrant, Docker, Linux (daily driver), uv, git</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="field blue" id="contact">
+  <div class="wrap">
+    <h2>Write to me</h2>
+    <p class="mail"><a href="mailto:meatyari@gmail.com">meatyari@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/MeatyAri">GitHub</a> <a href="https://www.linkedin.com/in/arian-rahmatpour/">LinkedIn</a> <a href="cv.pdf">PDF copy of this CV</a> <span>Rasht, Guilan, Iran</span></p>
+  </div>
+</footer>
+</body>
+</html>

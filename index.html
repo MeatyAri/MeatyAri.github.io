@@ -112,7 +112,6 @@
       <li>The agent runs on the OpenAI Agents SDK behind a FastAPI streaming endpoint. It has retrieval-augmented generation over the retailer’s knowledge base (Qdrant), web search, and tools over its catalogue and customer accounts.</li>
       <li>I led the backend’s migration from a Chainlit prototype to the Agents SDK. I also built account tools that act for the signed-in customer through OAuth delegation, with every write described and confirmed first.</li>
       <li>I built an ablation harness that compares tool-interface designs (plain prompt, <span class="nb">on-demand</span> skills, sandboxed code execution) on graded scenarios with modelled latency, and built the code-execution mode itself.</li>
-      <li>The backend is deployed. The customer-facing interface has not launched yet.</li>
     </ul>
   </article>
 </section>
@@ -143,10 +142,10 @@
     </div>
   </article>
   <article>
-    <h3>I’m <mark>building</mark> an agent that helps shoppers find the right product</h3>
+    <h3>I’m <mark>building</mark> Balang, a shopping assistant that speaks Persian</h3>
     <div>
-      <p>It sits on a custom search server that wraps Qdrant for semantic search across a large product catalog, with a Django REST API for product data and auth, and a SvelteKit frontend. The agent core has been through a couple of rewrites on the way to a cleaner setup.</p>
-      <p class="tag">Side project, pre-launch</p>
+      <p>It asks about budget and needs, then keeps a saved list of recommendations. I built the agent with Flue and TypeScript, the SvelteKit chat interface and the Django REST backend, and co-built a separate Qdrant server for semantic product search.</p>
+      <p class="tag">Side project</p>
     </div>
   </article>
   </div>
